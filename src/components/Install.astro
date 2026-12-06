@@ -5,13 +5,20 @@ import Monitor from "@lucide/astro/icons/monitor";
 import Gpu from "@lucide/astro/icons/gpu";
 import { DOWNLOAD } from "../links";
 
+const files = [
+  ["deb", "Ubuntu, Debian and Mint"],
+  ["rpm", "Fedora and openSUSE"],
+  ["AppImage", "Running it without installing"],
+  ["tar.gz", "Any Linux"],
+];
+
 const needs = [
   { Icon: Cpu, text: "64-bit Intel or AMD processor" },
   { Icon: Terminal, text: "A Linux version from 2022 or later" },
   { Icon: Monitor, text: "A graphics driver that supports Vulkan" },
   { Icon: Gpu, text: "AMD graphics, or NVIDIA and Intel (not tested on real cards yet)" },
 ];
-const command = "tar -xzf rofiant-monitor-x86_64-linux.tar.gz\n./rofiant-monitor/install.sh";
+const command = "curl -fsSL https://raw.githubusercontent.com/RofiantAI/RofiantMonitor/main/install.sh | sh";
 ---
 
 <section class="wrap gap-section -scroll-mt-16 grid items-start gap-x-[72px] gap-y-8 lg:grid-cols-[5fr_7fr]" id="install" aria-labelledby="install-title">
@@ -28,16 +35,10 @@ const command = "tar -xzf rofiant-monitor-x86_64-linux.tar.gz\n./rofiant-monitor
       }
     </ul>
   </div>
+  <div class="space-y-9">
   <ol class="list-decimal space-y-6 pl-6 marker:font-extrabold *:pl-2">
     <li>
-      <h3>Download it</h3>
-      <p>
-        Get <a class="wrap-anywhere underline underline-offset-4" href={DOWNLOAD}>rofiant-monitor-x86_64-linux.tar.gz</a>
-        {" "}from the latest release.
-      </p>
-    </li>
-    <li>
-      <h3>Open a terminal in your downloads folder and run this</h3>
+      <h3>Paste this into a terminal</h3>
       <div class="relative mt-3 rounded-xl bg-ink text-paper">
         <pre class="p-[18px] pb-16 font-mono text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap sm:pr-24 sm:pb-[18px]" id="command" set:text={command} />
         <button
@@ -52,6 +53,25 @@ const command = "tar -xzf rofiant-monitor-x86_64-linux.tar.gz\n./rofiant-monitor
       <p>It tells you when there's an update.</p>
     </li>
   </ol>
+  <div>
+    <h3>Or download a file</h3>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+      {
+        files.map(([type, text]) => (
+          <li>
+            <a
+              class="flex min-h-11 flex-col rounded-xl border border-black/10 bg-white px-4 py-3 transition-transform hover:-translate-y-0.5 active:translate-y-px"
+              href={`${DOWNLOAD}/download/rofiant-monitor-x86_64-linux.${type}`}
+            >
+              <span class="font-extrabold">.{type}</span>
+              <span class="text-base text-soft">{text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  </div>
 </section>
 
 <script>
