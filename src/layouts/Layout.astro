@@ -1,4 +1,5 @@
 ---
+import Header from "../components/Header.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -22,8 +23,7 @@ const image = new URL("/share.png", Astro.site);
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon.png" type="image/png" sizes="256x256" />
     <link rel="apple-touch-icon" href="/icon.png" />
-    <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:site_name" content="Rofiant" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,10 +36,11 @@ const image = new URL("/share.png", Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
-  <body class="overflow-x-hidden bg-paper font-sans text-[1.0625rem] leading-[1.55] text-ink">
-    <a class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-10 focus:bg-ink focus:px-4 focus:py-2.5 focus:text-paper" href="#main">
+  <body class="overflow-x-hidden bg-paper font-sans text-[1.125rem] font-medium leading-[1.55] text-ink">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-30 focus:bg-ink focus:px-4 focus:py-2.5 focus:text-paper" href="#main">
       Skip to content
     </a>
+    <Header />
     <slot />
   </body>
 </html>

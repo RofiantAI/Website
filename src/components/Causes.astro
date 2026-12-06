@@ -59,7 +59,7 @@ function line(peak: number, scale: number, seed: number) {
 ---
 
 <section class="wrap gap-section grid items-start gap-x-14 gap-y-8 lg:grid-cols-[5fr_7fr]" aria-labelledby="causes">
-  <div class="lg:sticky lg:top-8">
+  <div class="lg:sticky lg:top-28">
     <h2 class="heading" id="causes">Seven things it checks, in order</h2>
     <p class="mt-[18px] max-w-[27em] text-soft">
       Pick one to see what Rofiant would say. Memory comes first, because running out of it makes everything else look
@@ -78,7 +78,7 @@ function line(peak: number, scale: number, seed: number) {
             >
               <div class="flex items-baseline justify-between gap-4 text-sm text-app-muted">
                 <span>{c.label}</span>
-                <b class="text-xl font-semibold text-app-amber group-data-on:animate-pop">
+                <b class="text-xl font-extrabold text-app-amber group-data-on:animate-pop">
                   {c.peak}
                   {unit}
                 </b>
@@ -98,7 +98,7 @@ function line(peak: number, scale: number, seed: number) {
                 The dashed line is Rofiant's limit, {c.limit}
                 {unit}.
               </p>
-              <p class="mt-4 border-t border-app-line pt-4 text-xl leading-tight font-semibold">{c.answer}</p>
+              <p class="mt-4 border-t border-app-line pt-4 text-xl leading-tight font-extrabold">{c.answer}</p>
               <p class="mt-1.5 text-sm text-[#c8c8c8]">{c.advice}</p>
             </div>
           );
@@ -116,11 +116,11 @@ function line(peak: number, scale: number, seed: number) {
             aria-pressed={i === 0 ? "true" : "false"}
             data-cause={i}
           >
-            <span class="w-5 flex-none self-start font-semibold text-[#b93426] group-aria-pressed:text-ink" aria-hidden="true">
+            <span class="w-5 flex-none self-start font-extrabold text-[#b93426] group-aria-pressed:text-ink" aria-hidden="true">
               {i + 1}
             </span>
             <span>
-              <b class="block font-semibold">{name}</b>
+              <b class="block font-extrabold">{name}</b>
               <span class="text-soft group-aria-pressed:text-ink">{detail}</span>
             </span>
             <Icon

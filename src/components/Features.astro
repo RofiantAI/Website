@@ -15,7 +15,7 @@ const apps = [
 const modes = ["Save power", "Balanced", "Fastest"];
 const card = "flex flex-col rounded-2xl bg-white p-5 ring-1 ring-black/5 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5";
 const toy = "mb-5 flex h-48 flex-col justify-center rounded-xl p-4";
-const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95";
+const pill = "min-h-11 rounded-lg px-4 font-extrabold transition active:scale-95";
 ---
 
 <section class="wrap gap-section" aria-labelledby="features">
@@ -29,7 +29,7 @@ const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95"
               <div class="grid grid-rows-[1fr] transition-all duration-300 data-ended:grid-rows-[0fr] data-ended:opacity-0" data-app={app.memory}>
                 <div class="flex items-center gap-3 overflow-hidden">
                   <AppIcon name={app.name} />
-                  <b class="font-semibold">{app.name}</b>
+                  <b class="font-extrabold">{app.name}</b>
                   <span class="ml-auto text-app-muted">{app.memory} GB</span>
                   <button class="grid size-9 flex-none place-items-center rounded-md -outline-offset-3 hover:bg-red-600" aria-label={`End ${app.name}`}>
                     <X class="size-4" aria-hidden="true" />
@@ -54,7 +54,7 @@ const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95"
     <div class={card}>
       <div class:list={[toy, "bg-app-page text-sm text-paper"]}>
         <p class="min-h-10" aria-hidden="true">
-          <b class="block font-semibold" id="when"></b>
+          <b class="block font-extrabold" id="when"></b>
           <span class="text-app-muted" id="what"></span>
         </p>
         <div class="relative mt-2">
@@ -75,7 +75,7 @@ const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95"
         <div class="flex w-full rounded-lg bg-[#383838] p-1" role="group" aria-label="Power mode">
           {
             modes.map((mode) => (
-              <button class="min-h-11 flex-1 rounded-md px-1 text-app-muted hover:text-paper aria-pressed:bg-coral aria-pressed:font-semibold aria-pressed:text-ink" aria-pressed={mode === "Balanced" ? "true" : "false"} data-mode={mode}>
+              <button class="min-h-11 flex-1 rounded-md px-1 text-app-muted hover:text-paper aria-pressed:bg-coral aria-pressed:font-extrabold aria-pressed:text-ink" aria-pressed={mode === "Balanced" ? "true" : "false"} data-mode={mode}>
                 {mode}
               </button>
             ))
@@ -88,10 +88,10 @@ const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95"
 
     <div class={card}>
       <div class:list={[toy, "relative items-center gap-3 overflow-hidden bg-yellow-300 text-center"]} id="booster">
-        <button class="min-h-14 rotate-[-3deg] rounded-full border-4 border-white bg-linear-to-b from-lime-400 to-green-600 px-5 text-lg font-semibold text-black shadow-lg transition-transform duration-200" id="boost">
+        <button class="min-h-14 rotate-[-3deg] rounded-full border-4 border-white bg-linear-to-b from-lime-400 to-green-600 px-5 text-lg font-extrabold text-black shadow-lg transition-transform duration-200" id="boost">
           BOOST RAM 900%!!!
         </button>
-        <p class="absolute inset-x-2 bottom-3 text-sm font-semibold" id="boosted" aria-live="polite">Go on, try to click it.</p>
+        <p class="absolute inset-x-2 bottom-3 text-sm font-extrabold" id="boosted" aria-live="polite">Go on, try to click it.</p>
       </div>
       <h3 class="flex items-center gap-2"><Ban class="size-5 text-[#d9483a]" aria-hidden="true" />No miracle buttons</h3>
       <p class="mt-1.5 text-soft">There's no “RAM booster” here. Every button does what it says.</p>
@@ -122,7 +122,7 @@ const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95"
         <span><span class="text-coral">if</span> waiting_for_memory &gt;= <span class="text-app-amber">10</span> &#123;</span>
         <span class="pl-4">say(<span class="text-app-amber">"Ran short of memory"</span>)</span>
         <span>&#125;</span>
-        <span class="mt-2 font-sans font-semibold underline-offset-4 group-hover:underline">Read the real code</span>
+        <span class="mt-2 font-sans font-extrabold underline-offset-4 group-hover:underline">Read the real code</span>
       </a>
       <h3 class="flex items-center gap-2"><CodeXml class="size-5 text-[#d9483a]" aria-hidden="true" />Free and open source</h3>
       <p class="mt-1.5 text-soft">

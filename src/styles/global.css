@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
+@font-face { font-family: Nunito; font-weight: 200 1000; font-display: swap; src: url(/fonts/Nunito.woff2) format("woff2"); }
+/* The app's own font, for its preview. */
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/Inter-Regular.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/fonts/Inter-SemiBold.woff2) format("woff2"); }
 
 @theme {
-  --font-sans: Inter, system-ui, sans-serif;
+  --font-sans: Nunito, ui-rounded, system-ui, sans-serif;
+  --font-app: Inter, system-ui, sans-serif;
 
   /* The logo's three colors, plus quieter text and lines. */
   --color-coral: #ff6f61;
@@ -31,9 +34,9 @@
 }
 
 @layer base {
-  html { @apply scroll-smooth motion-reduce:scroll-auto; }
-  h1, h2 { @apply font-semibold tracking-[-0.04em] text-balance; }
-  h3 { @apply font-semibold; }
+  html { @apply scroll-pt-28 scroll-smooth motion-reduce:scroll-auto; }
+  h1, h2 { @apply font-black tracking-[-0.04em] [word-spacing:-0.04em] text-balance; }
+  h3 { @apply font-extrabold; }
   button { @apply cursor-pointer; }
   :focus-visible { @apply rounded-md outline-3 outline-offset-3 outline-current; }
 }
