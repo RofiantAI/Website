@@ -1,0 +1,253 @@
+---
+import Activity from "@lucide/astro/icons/activity";
+import List from "@lucide/astro/icons/list";
+import { History } from "@lucide/astro";
+import Zap from "@lucide/astro/icons/zap";
+import AppIcon from "./AppIcon.astro";
+
+const tabs = [
+  { name: "Overview", Icon: Activity },
+  { name: "Processes", Icon: List },
+  { name: "History", Icon: History },
+  { name: "Optimize", Icon: Zap },
+];
+const top = [
+  { name: "Firefox", memory: "9.1 GB", cpu: "6%" },
+  { name: "Steam", memory: "1.2 GB", cpu: "2%" },
+  { name: "Discord", memory: "640 MB", cpu: "1%" },
+];
+const meters = [
+  { name: "Processor", value: "14%, 52°C", width: "14%" },
+  { name: "Memory", value: "11.8 GB of 15.6 GB", width: "76%" },
+  { name: "Graphics", value: "9%, 44°C", width: "9%" },
+];
+const processes = [
+  { name: "Firefox", note: "14 processes", cpu: "6.0%", memory: "9.1 GB", disk: "–" },
+  { name: "Steam", note: "9 processes", cpu: "2.1%", memory: "1.2 GB", disk: "1.4 MB/s" },
+  { name: "Discord", note: "6 processes", cpu: "1.3%", memory: "640 MB", disk: "–" },
+  { name: "VLC", note: "4127", cpu: "0.8%", memory: "180 MB", disk: "310 KB/s" },
+  { name: "Files", note: "2210", cpu: "–", memory: "96 MB", disk: "–" },
+  { name: "Alacritty", note: "3308", cpu: "–", memory: "34 MB", disk: "–" },
+];
+const slowdowns = [
+  { name: "Ran short of memory", detail: "Firefox", value: "Today, 3:42 PM" },
+  { name: "Ran short of memory", detail: "Firefox", value: "Today, 11:08 AM" },
+  { name: "Apps waited for the disk", detail: "Steam", value: "Yesterday, 9:15 PM" },
+  { name: "Ran short of memory", detail: "Firefox", value: "Yesterday, 6:30 PM" },
+];
+const checks = [
+  {
+    name: "Resizable BAR",
+    detail: "Off. If your PC supports it, turning it on in the BIOS can make some games faster.",
+    value: "Needs a look",
+  },
+  { name: "Disk space", detail: "61% full. Plenty of room.", value: "Good" },
+];
+const tools = [
+  { name: "Power mode", detail: "Fastest uses more power and makes more heat.", value: "Balanced" },
+  { name: "Opens when you log in", detail: "Steam, Discord", value: "2 apps" },
+  { name: "Trash", detail: "Emptying it can't be undone", value: "3.4 GB" },
+];
+const panel = "rounded-xl bg-app-panel";
+const page = "flex min-w-0 flex-col gap-3.5";
+---
+
+<div
+  class="grid min-h-[640px] grid-rows-[auto_1fr] rounded-[14px] bg-app text-sm text-paper shadow-[0_24px_60px_-20px_#0007] lg:grid-cols-[190px_1fr] lg:grid-rows-1"
+  role="group"
+  aria-label="Preview of Rofiant with example numbers"
+>
+  <nav class="flex gap-0.5 overflow-x-auto p-2 lg:flex-col lg:px-2.5 lg:py-[18px]" aria-label="Preview pages">
+    <p class="hidden items-center gap-2.5 px-2.5 pb-3.5 font-semibold lg:flex">
+      <img src="/logo.svg" alt="" width="22" height="22" />Rofiant
+    </p>
+    {
+      tabs.map(({ name, Icon }, i) => (
+        <button
+          class="group flex min-h-11 flex-none items-center gap-2.5 rounded-lg px-2.5 text-app-muted hover:text-paper aria-pressed:bg-[#2a2a2a] aria-pressed:text-paper sm:px-3 lg:min-h-[38px]"
+          aria-pressed={i === 0 ? "true" : "false"}
+          data-tab={name}
+        >
+          <Icon class="hidden size-4 group-aria-pressed:text-coral sm:block" aria-hidden="true" />
+          {name}
+          {name === "Optimize" && <span class="ml-auto text-app-amber">1</span>}
+        </button>
+      ))
+    }
+  </nav>
+
+  <div class="mx-2 mb-2 flex min-w-0 flex-col rounded-xl bg-app-page p-4 lg:mt-3 lg:mr-3 lg:mb-3 lg:ml-0 lg:p-6">
+    <div class:list={[page, "flex-1"]} data-page="Overview">
+      <div class:list={[panel, "flex min-h-56 flex-col justify-between gap-6 p-[18px] sm:min-h-32 sm:flex-row sm:items-center"]}>
+        <div aria-live="polite">
+          <strong class="block text-[1.625rem] leading-tight font-semibold tracking-tight" id="answer">
+            No overload detected
+          </strong>
+          <span class="mt-1.5 block text-[#c8c8c8]" id="detail">
+            Felt it lag? Rofiant remembers the last minute and can look back.
+          </span>
+        </div>
+        <button
+          class="min-h-11 flex-none rounded-lg bg-coral px-4 font-semibold text-ink transition-colors hover:bg-[#ff8a7e]"
+          id="ask">Find out why it lagged</button
+        >
+      </div>
+      <div class="grid gap-3.5 sm:grid-cols-[1.3fr_1fr]">
+        <div class:list={[panel, "p-[18px]"]}>
+          <p class="mb-3 text-app-muted">Using the most right now</p>
+          {
+            top.map((app) => (
+              <div class="flex items-center gap-3 py-[7px]">
+                <AppIcon name={app.name} />
+                <div>
+                  <b class="font-semibold">{app.name}</b>
+                  <small class="block text-[0.8125rem] text-app-muted">{app.memory} memory</small>
+                </div>
+                <b class="ml-auto font-semibold">{app.cpu}</b>
+              </div>
+            ))
+          }
+        </div>
+        <div class:list={[panel, "p-[18px]"]}>
+          <p class="mb-3 text-app-muted">Your PC</p>
+          {
+            meters.map((m) => (
+              <div class="mb-3.5 last:mb-0">
+                <div class="mb-1.5 flex justify-between">
+                  <b class="font-semibold">{m.name}</b>
+                  <span class="text-app-muted">{m.value}</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-[#424242]">
+                  <div class="h-full rounded-full bg-paper" style={`width:${m.width}`} />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class:list={[panel, "flex flex-1 flex-col p-[18px]"]}>
+        <div class="mb-3 flex flex-wrap justify-between gap-x-4 text-app-muted">
+          <p>The last minute</p>
+          <p class="flex gap-4">
+            <span class="flex items-center gap-1.5"><i class="h-[3px] w-3 rounded-full bg-coral"></i>Processor</span>
+            <span class="flex items-center gap-1.5"><i class="h-[3px] w-3 rounded-full bg-paper"></i>Memory</span>
+          </p>
+        </div>
+        <svg
+          class="h-[110px] w-full flex-1 *:[vector-effect:non-scaling-stroke]"
+          viewBox="0 0 600 110"
+          preserveAspectRatio="none"
+          fill="none"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path class="stroke-app-line" d="M0 4H600M0 55H600M0 106H600"></path>
+          <path class="stroke-paper" d="M0 52L60 50L120 48L180 42L230 30L280 14L320 7L370 8L390 24L420 30L500 31L600 30"></path>
+          <path
+            class="stroke-coral"
+            d="M0 92L30 88L60 94L100 84L140 90L190 78L240 70L280 52L310 46L350 50L380 72L420 88L470 84L520 92L560 88L600 91"
+          ></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class={page} data-page="Processes" hidden>
+      <table class="w-full tabular-nums [&_td]:text-right [&_th]:text-right [&_th]:pb-2.5 [&_th]:font-normal">
+        <thead class="text-app-muted">
+          <tr>
+            <th class="text-left!" scope="col">Name</th>
+            <th scope="col">Processor</th>
+            <th scope="col">Memory</th>
+            <th class="hidden sm:table-cell" scope="col">Disk</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2f2f2f]">
+          {
+            processes.map((p) => (
+              <tr class="h-[46px]">
+                <td class="text-left!">
+                  <div class="flex items-center gap-3">
+                    <AppIcon name={p.name} />
+                    <b class="font-semibold">{p.name}</b>
+                    <small class="hidden text-app-muted sm:inline">{p.note}</small>
+                  </div>
+                </td>
+                <td>{p.cpu}</td>
+                <td>{p.memory}</td>
+                <td class="hidden sm:table-cell">{p.disk}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    {
+      [
+        { name: "History", intro: "Firefox was using the most in 3 of them.", groups: [slowdowns] },
+        { name: "Optimize", groups: [checks, tools] },
+      ].map(({ name, intro, groups }) => (
+        <div class={page} data-page={name} hidden>
+          {intro && <p>{intro}</p>}
+          {groups.map((rows) => (
+            <div class:list={[panel, "divide-y divide-app-line"]}>
+              {rows.map((r) => (
+                <div class="flex items-center justify-between gap-4 px-[18px] py-3.5">
+                  <div>
+                    <b class="font-semibold">{r.name}</b>
+                    <small class="block text-[0.8125rem] text-app-muted">{r.detail}</small>
+                  </div>
+                  <span
+                    class:list={[
+                      "flex-none text-[0.8125rem]",
+                      r.value === "Needs a look" ? "text-app-amber" : "text-app-muted",
+                    ]}
+                  >
+                    {r.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLElement>("[data-tab]");
+  for (const tab of tabs) {
+    tab.onclick = () => {
+      for (const t of tabs) t.setAttribute("aria-pressed", String(t === tab));
+      for (const p of document.querySelectorAll<HTMLElement>("[data-page]")) {
+        p.hidden = p.dataset.page !== tab.dataset.tab;
+      }
+    };
+  }
+
+  // Worded like the app's own answers.
+  const answers = [
+    [
+      "Your PC ran short of memory",
+      "15.2 GB of 15.6 GB was in use at the end of the spike. Firefox averaged the most, about 9.1 GB. Close unused apps or tabs to free memory.",
+    ],
+    [
+      "Apps were waiting for your disk",
+      "Something was waiting 41% of the time. Steam averaged the most disk activity. Let downloads, updates and file copies finish, then check again.",
+    ],
+    [
+      "Your processor was very hot",
+      "It reached 97°C. Processors may slow themselves down at that heat. Check that the vents are clear and the fans are spinning.",
+    ],
+  ];
+  let next = 0;
+  const ask = document.getElementById("ask")!;
+  ask.onclick = () => {
+    const [answer, detail] = answers[next];
+    document.getElementById("answer")!.textContent = answer;
+    document.getElementById("detail")!.textContent = detail;
+    ask.textContent = "See another example";
+    next = (next + 1) % answers.length;
+  };
+</script>

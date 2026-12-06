@@ -1,0 +1,68 @@
+---
+import Cpu from "@lucide/astro/icons/cpu";
+import Terminal from "@lucide/astro/icons/terminal";
+import Monitor from "@lucide/astro/icons/monitor";
+import Gpu from "@lucide/astro/icons/gpu";
+import { DOWNLOAD } from "../links";
+
+const needs = [
+  { Icon: Cpu, text: "64-bit Intel or AMD processor" },
+  { Icon: Terminal, text: "A Linux version from 2022 or later" },
+  { Icon: Monitor, text: "A graphics driver that supports Vulkan" },
+  { Icon: Gpu, text: "Graphics readings need an AMD card for now" },
+];
+const command = "tar -xzf rofiant-monitor-x86_64-linux.tar.gz\n./rofiant-monitor/install.sh";
+---
+
+<section class="wrap gap-section grid items-start gap-x-[72px] gap-y-8 lg:grid-cols-[5fr_7fr]" id="install" aria-labelledby="install-title">
+  <div>
+    <h2 class="heading" id="install-title">Install it on Linux</h2>
+    <ul class="mt-7 space-y-3 text-soft">
+      {
+        needs.map(({ Icon, text }) => (
+          <li class="flex gap-3">
+            <Icon class="mt-0.5 size-5 flex-none text-ink" aria-hidden="true" />
+            {text}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <ol class="list-decimal space-y-6 pl-6 marker:font-semibold *:pl-2">
+    <li>
+      <h3>Download it</h3>
+      <p>
+        Get <a class="wrap-anywhere underline underline-offset-4" href={DOWNLOAD}>rofiant-monitor-x86_64-linux.tar.gz</a>
+        {" "}from the latest release.
+      </p>
+    </li>
+    <li>
+      <h3>Open a terminal in your downloads folder and run this</h3>
+      <div class="relative mt-3 rounded-xl bg-ink text-paper">
+        <pre class="p-[18px] pb-16 font-mono text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap sm:pr-24 sm:pb-[18px]" id="command" set:text={command} />
+        <button
+          class="absolute right-2.5 bottom-2.5 min-h-11 rounded-lg bg-neutral-700 px-3.5 text-sm hover:bg-neutral-600 sm:top-2.5 sm:bottom-auto"
+          id="copy"
+          hidden>Copy</button
+        >
+      </div>
+    </li>
+    <li>
+      <h3>Open Rofiant from your app menu</h3>
+      <p>It tells you when there's an update.</p>
+    </li>
+  </ol>
+</section>
+
+<script>
+  // Browsers only allow copying on secure pages.
+  if (navigator.clipboard) {
+    const copy = document.getElementById("copy")!;
+    copy.hidden = false;
+    copy.onclick = async () => {
+      await navigator.clipboard.writeText(document.getElementById("command")!.textContent!);
+      copy.textContent = "Copied";
+      setTimeout(() => (copy.textContent = "Copy"), 2000);
+    };
+  }
+</script>

@@ -1,0 +1,218 @@
+---
+import Ban from "@lucide/astro/icons/ban";
+import CodeXml from "@lucide/astro/icons/code-xml";
+import Fan from "@lucide/astro/icons/fan";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import X from "@lucide/astro/icons/x";
+import { GITHUB } from "../links";
+import AppIcon from "./AppIcon.astro";
+
+const apps = [
+  { name: "Firefox", memory: 9.1 },
+  { name: "Steam", memory: 1.2 },
+  { name: "Discord", memory: 0.6 },
+];
+const modes = ["Save power", "Balanced", "Fastest"];
+const card = "flex flex-col rounded-2xl bg-white p-5 ring-1 ring-black/5 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5";
+const toy = "mb-5 flex h-48 flex-col justify-center rounded-xl p-4";
+const pill = "min-h-11 rounded-lg px-4 font-semibold transition active:scale-95";
+---
+
+<section class="wrap gap-section" aria-labelledby="features">
+  <h2 class="heading" id="features">It's your task manager, too</h2>
+  <div class="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class={card}>
+      <div class:list={[toy, "bg-app-page text-sm text-paper"]} id="end">
+        <div class="flex flex-1 flex-col justify-center">
+          {
+            apps.map((app) => (
+              <div class="grid grid-rows-[1fr] transition-all duration-300 data-ended:grid-rows-[0fr] data-ended:opacity-0" data-app={app.memory}>
+                <div class="flex items-center gap-3 overflow-hidden">
+                  <AppIcon name={app.name} />
+                  <b class="font-semibold">{app.name}</b>
+                  <span class="ml-auto text-app-muted">{app.memory} GB</span>
+                  <button class="grid size-9 flex-none place-items-center rounded-md -outline-offset-3 hover:bg-red-600" aria-label={`End ${app.name}`}>
+                    <X class="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))
+          }
+          <button class:list={[pill, "bg-coral text-ink"]} id="reopen" hidden>Open them again</button>
+        </div>
+        <div class="mt-2 h-2 overflow-hidden rounded-full bg-[#424242]">
+          <div class="h-full w-full origin-left rounded-full bg-coral transition-transform duration-500" id="used"></div>
+        </div>
+        <p class="mt-1.5 text-app-muted" id="used-text" aria-live="polite">Using 10.9 GB</p>
+      </div>
+      <h3>End what's slowing you down</h3>
+      <p class="mt-1.5 text-soft">
+        Every app gets one row with its total use. Pause it, end it, or open it up to see its processes.
+      </p>
+    </div>
+
+    <div class={card}>
+      <div class:list={[toy, "bg-app-page text-sm text-paper"]}>
+        <p class="min-h-10" aria-hidden="true">
+          <b class="block font-semibold" id="when"></b>
+          <span class="text-app-muted" id="what"></span>
+        </p>
+        <div class="relative mt-2">
+          <svg class="h-16 w-full" viewBox="0 0 60 50" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path class="stroke-coral" d="M0 42L5 40L10 43L15 39L19 41L23 8L28 4L32 7L35 37L40 42L44 24L48 20L51 39L56 42L60 40" vector-effect="non-scaling-stroke" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <div class="absolute inset-y-0 w-0.5 bg-paper" id="needle"></div>
+        </div>
+        <input class="mt-2 h-8 w-full cursor-grab accent-coral active:cursor-grabbing" id="rewind" type="range" min="0" max="60" value="28" aria-label="Look back over the last minute" />
+      </div>
+      <h3>Look back at past slowdowns</h3>
+      <p class="mt-1.5 text-soft">While it's open, Rofiant notices lag by itself and lists the cause, the app and the time.</p>
+    </div>
+
+    <div class={card}>
+      <div class:list={[toy, "items-center gap-5 bg-app-page text-sm text-paper"]}>
+        <Fan class="size-16 animate-spin text-coral" style="animation-duration:1.6s" stroke-width={1.5} id="fan" aria-hidden="true" />
+        <div class="flex w-full rounded-lg bg-[#383838] p-1" role="group" aria-label="Power mode">
+          {
+            modes.map((mode) => (
+              <button class="min-h-11 flex-1 rounded-md px-1 text-app-muted hover:text-paper aria-pressed:bg-coral aria-pressed:font-semibold aria-pressed:text-ink" aria-pressed={mode === "Balanced" ? "true" : "false"} data-mode={mode}>
+                {mode}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <h3>Fix common settings</h3>
+      <p class="mt-1.5 text-soft">Change power mode, choose what opens at login, and free up disk space.</p>
+    </div>
+
+    <div class={card}>
+      <div class:list={[toy, "relative items-center gap-3 overflow-hidden bg-yellow-300 text-center"]} id="booster">
+        <button class="min-h-14 rotate-[-3deg] rounded-full border-4 border-white bg-linear-to-b from-lime-400 to-green-600 px-5 text-lg font-semibold text-black shadow-lg transition-transform duration-200" id="boost">
+          BOOST RAM 900%!!!
+        </button>
+        <p class="absolute inset-x-2 bottom-3 text-sm font-semibold" id="boosted" aria-live="polite">Go on, try to click it.</p>
+      </div>
+      <h3 class="flex items-center gap-2"><Ban class="size-5 text-[#d9483a]" aria-hidden="true" />No miracle buttons</h3>
+      <p class="mt-1.5 text-soft">There's no “RAM booster” here. Every button does what it says.</p>
+    </div>
+
+    <div class={card}>
+      <div class:list={[toy, "bg-app-page font-mono text-sm text-paper"]}>
+        <dl class="space-y-1.5" id="known" aria-live="polite">
+          {
+            ["Your name", "Your files", "What you run"].map((what) => (
+              <div class="flex justify-between">
+                <dt class="text-app-muted">{what}</dt>
+                <dd class="rounded bg-[#424242] px-2 text-transparent transition-colors duration-300 select-none data-on:bg-transparent data-on:text-coral" data-secret>hidden</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <button class:list={[pill, "mt-4 bg-coral font-sans text-ink"]} id="reveal">See what Rofiant sends us</button>
+      </div>
+      <h3 class="flex items-center gap-2"><ShieldCheck class="size-5 text-[#d9483a]" aria-hidden="true" />No account, ads or tracking</h3>
+      <p class="mt-1.5 text-soft">Your activity stays on your PC. Rofiant only goes online for updates, and you can turn off automatic checks.</p>
+    </div>
+
+    <div class={card}>
+      <a class:list={[toy, "group overflow-hidden bg-app-page font-mono text-[0.8125rem] leading-relaxed text-paper"]} href={`${GITHUB}/blob/main/src/monitor.rs`}>
+        <span class="text-app-muted">// Memory first: running out of it</span>
+        <span class="text-app-muted">// makes everything else look busy.</span>
+        <span><span class="text-coral">if</span> waiting_for_memory &gt;= <span class="text-app-amber">10</span> &#123;</span>
+        <span class="pl-4">say(<span class="text-app-amber">"Ran short of memory"</span>)</span>
+        <span>&#125;</span>
+        <span class="mt-2 font-sans font-semibold underline-offset-4 group-hover:underline">Read the real code</span>
+      </a>
+      <h3 class="flex items-center gap-2"><CodeXml class="size-5 text-[#d9483a]" aria-hidden="true" />Free and open source</h3>
+      <p class="mt-1.5 text-soft">
+        Read the code, change it or share it. It's <a class="underline underline-offset-4" href={GITHUB}>all on GitHub</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+
+  // End apps
+  const apps = [...document.querySelectorAll<HTMLElement>("[data-app]")];
+  const total = apps.reduce((sum, app) => sum + Number(app.dataset.app), 0);
+  const count = () => {
+    const open = apps.filter((app) => !app.hasAttribute("data-ended"));
+    const used = open.reduce((sum, app) => sum + Number(app.dataset.app), 0);
+    $("used").style.transform = `scaleX(${used / total})`;
+    $("used-text").textContent = open.length ? `Using ${used.toFixed(1)} GB` : `Freed ${total.toFixed(1)} GB`;
+    $("reopen").hidden = open.length > 0;
+  };
+  const set = (app: HTMLElement, ended: boolean) => {
+    app.toggleAttribute("data-ended", ended);
+    app.inert = ended;
+  };
+  for (const app of apps) {
+    app.querySelector("button")!.onclick = () => {
+      set(app, true);
+      count();
+      // Keeps the keyboard's place once this button is gone.
+      (apps.find((a) => !a.inert)?.querySelector("button") ?? $("reopen")).focus();
+    };
+  }
+  $("reopen").onclick = () => {
+    for (const app of apps) set(app, false);
+    count();
+    apps[0].querySelector("button")!.focus();
+  };
+
+  // Look back
+  const rewind = $("rewind") as HTMLInputElement;
+  const look = () => {
+    const at = rewind.valueAsNumber;
+    const [what, time] = [
+      at >= 21 && at <= 34 ? "Ran short of memory. Firefox was using the most."
+        : at >= 42 && at <= 50 ? "Apps waited for the disk. Steam was using the most."
+        : "Nothing was wrong.",
+      at === 60 ? "Right now" : `${60 - at} second${at === 59 ? "" : "s"} ago`,
+    ];
+    $("when").textContent = time;
+    $("what").textContent = what;
+    $("needle").style.left = `${(at / 60) * 100}%`;
+    rewind.setAttribute("aria-valuetext", `${time}: ${what}`);
+  };
+  rewind.oninput = look;
+  look();
+
+  // Power mode
+  const modes = document.querySelectorAll<HTMLElement>("[data-mode]");
+  const speeds: Record<string, number> = { "Save power": 0.4, Balanced: 1, Fastest: 4 };
+  for (const mode of modes) {
+    mode.onclick = () => {
+      for (const m of modes) m.setAttribute("aria-pressed", String(m === mode));
+      for (const spin of $("fan").getAnimations()) spin.playbackRate = speeds[mode.dataset.mode!];
+    };
+  }
+
+  // The booster dodges the mouse a few times. Keyboards and touch screens can just press it.
+  const boost = $("boost");
+  let dodges = 0;
+  boost.onpointerenter = (e) => {
+    if (e.pointerType !== "mouse" || dodges >= 5) return;
+    dodges++;
+    const room = $("booster").clientWidth - boost.offsetWidth;
+    const side = dodges % 2 ? 1 : -1;
+    boost.style.transform = `translate(${(side * room) / 2.4}px, ${[-38, 24, -20, 34, 0][dodges - 1]}px)`;
+    $("boosted").textContent = ["Nope.", "Too slow.", "So close.", "Keep trying.", "Fine, you win. Click it."][dodges - 1];
+  };
+  boost.onclick = () => {
+    dodges = 5;
+    $("boosted").textContent = "Nothing happened. They never do anything.";
+  };
+
+  // Tracking
+  $("reveal").onclick = () => {
+    for (const secret of document.querySelectorAll<HTMLElement>("[data-secret]")) {
+      secret.textContent = "never sent";
+      secret.toggleAttribute("data-on", true);
+    }
+    $("reveal").textContent = "That's it. Nothing.";
+  };
+</script>

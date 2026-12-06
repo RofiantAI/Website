@@ -1,0 +1,39 @@
+---
+import Plus from "@lucide/astro/icons/plus";
+
+const questions = [
+  [
+    "Why is my Linux PC lagging?",
+    "Usually because apps are waiting for something: memory, the processor, the disk or the graphics card. Heat can slow it down too. Rofiant checks for all of these and tells you which one it found.",
+  ],
+  [
+    "How is it different from htop or System Monitor?",
+    "Those show you numbers and leave you to work out the problem. Rofiant keeps the last minute, so you can look back after the lag is over and get an answer in plain English.",
+  ],
+  [
+    "Will it work on my version of Linux?",
+    "It's made for 64-bit Intel and AMD PCs running a Linux version from 2022 or later. So far it's only been tried on CachyOS, so please report any problems.",
+  ],
+  [
+    "Does it work with NVIDIA or Intel graphics?",
+    "Rofiant can't read those cards yet, so it can't tell you if one was the problem. It can still check your processor, memory and disk.",
+  ],
+];
+---
+
+<section class="wrap gap-section pb-[clamp(5.5rem,11vw,9.5rem)]" aria-labelledby="questions">
+  <h2 class="heading" id="questions">Questions about Rofiant</h2>
+  <div class="mt-9 flex flex-col gap-3">
+    {
+      questions.map(([question, answer], i) => (
+        <details class="group rounded-2xl bg-white ring-1 ring-black/5 transition-colors duration-200 open:bg-coral" name="questions" open={i === 0}>
+          <summary class="flex min-h-18 cursor-pointer list-none items-center gap-4 rounded-2xl px-6 py-4 text-lg transition-[padding] duration-200 hover:pl-8 [&::-webkit-details-marker]:hidden">
+            <h3>{question}</h3>
+            <Plus class="ml-auto size-6 flex-none transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
+          </summary>
+          <p class="max-w-[46em] px-6 pb-6">{answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,155 @@
+---
+import MemoryStick from "@lucide/astro/icons/memory-stick";
+import Cpu from "@lucide/astro/icons/cpu";
+import HardDrive from "@lucide/astro/icons/hard-drive";
+import Thermometer from "@lucide/astro/icons/thermometer";
+import Layers from "@lucide/astro/icons/layers";
+import Gpu from "@lucide/astro/icons/gpu";
+import AppWindow from "@lucide/astro/icons/app-window";
+
+// The answers are worded like the app's own.
+const causes = [
+  {
+    Icon: MemoryStick, name: "Not enough memory", detail: "Apps were stuck waiting for some to free up.",
+    label: "Apps waiting for memory", limit: 10, peak: 34, scale: 50,
+    answer: "Your PC ran short of memory", advice: "Firefox averaged the most, about 9.1 GB. Close unused apps or tabs to free memory.",
+  },
+  {
+    Icon: Cpu, name: "Processor maxed out", detail: "It was at least 85% busy, with apps waiting for a turn.",
+    label: "Processor use", limit: 85, peak: 98, scale: 100,
+    answer: "Your processor was maxed out", advice: "Blender used the most, averaging 91%. Let active apps finish, or close apps you no longer need.",
+  },
+  {
+    Icon: HardDrive, name: "Slow disk", detail: "Apps were waiting for files to load or save.",
+    label: "Apps waiting for the disk", limit: 25, peak: 41, scale: 60,
+    answer: "Apps were waiting for your disk", advice: "Steam averaged the most disk activity. Let downloads, updates and file copies finish, then check again.",
+  },
+  {
+    Icon: Thermometer, name: "Too hot", detail: "The processor reached 95°C, when it may slow itself down.",
+    label: "Processor heat", limit: 95, peak: 98, scale: 110, unit: "°C",
+    answer: "Your processor was very hot", advice: "It reached 98°C. Check that the vents are clear and the fans are spinning.",
+  },
+  {
+    Icon: Layers, name: "Graphics memory full", detail: "A game's textures may be set too high.",
+    label: "Graphics memory", limit: 95, peak: 99, scale: 105,
+    answer: "Your graphics card may have run out of memory", advice: "7.9 GB of 8.0 GB was in use. In a game, try lowering texture quality.",
+  },
+  {
+    Icon: Gpu, name: "Graphics card maxed out", detail: "That's normal in games, so this one is only a maybe.",
+    label: "Graphics card use", limit: 97, peak: 100, scale: 105,
+    answer: "Your graphics card may be the limit", advice: "It reached 100%. If a game lagged, try lowering its resolution or graphics quality.",
+  },
+  {
+    Icon: AppWindow, name: "One app working flat out", detail: "Your PC is fine, but that app may be stuck.",
+    label: "Discord's use of one core", limit: 90, peak: 99, scale: 105,
+    answer: "Discord might be the problem", advice: "Your PC has power to spare, but this app has been working flat out. Try restarting it.",
+  },
+];
+
+// A calm minute with one spike in it, a little different each time.
+function line(peak: number, scale: number, seed: number) {
+  const points = Array.from({ length: 41 }, (_, i) => {
+    const wobble = Math.sin(i * 1.7 + seed) * 2 + Math.sin(i * 0.6 + seed * 3) * 2;
+    const spike = Math.max(0, 1 - Math.abs(i - 23 - (seed % 3)) / 9) ** 0.6;
+    const top = (peak / scale) * 100;
+    return `${i * 7.5} ${(100 - (spike > 0 ? Math.max(7 + wobble, spike * top) : 7 + wobble)).toFixed(1)}`;
+  });
+  return `M${points.join("L")}`;
+}
+---
+
+<section class="wrap gap-section grid items-start gap-x-14 gap-y-8 lg:grid-cols-[5fr_7fr]" aria-labelledby="causes">
+  <div class="lg:sticky lg:top-8">
+    <h2 class="heading" id="causes">Seven things it checks, in order</h2>
+    <p class="mt-[18px] max-w-[27em] text-soft">
+      Pick one to see what Rofiant would say. Memory comes first, because running out of it makes everything else look
+      busy too.
+    </p>
+    <div class="mt-7 grid rounded-2xl bg-app-page p-5 text-paper" aria-live="polite">
+      {
+        causes.map((c, i) => {
+          const unit = c.unit ?? "%";
+          const limit = 100 - (c.limit / c.scale) * 100;
+          return (
+            <div
+              class="group invisible col-start-1 row-start-1 flex flex-col data-on:visible"
+              data-answer={i}
+              data-on={i === 0 ? "" : undefined}
+            >
+              <div class="flex items-baseline justify-between gap-4 text-sm text-app-muted">
+                <span>{c.label}</span>
+                <b class="text-xl font-semibold text-app-amber group-data-on:animate-pop">
+                  {c.peak}
+                  {unit}
+                </b>
+              </div>
+              <svg class="mt-3 h-32 w-full overflow-visible" viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path class="stroke-app-muted" d={`M0 ${limit}H300`} stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+                <path
+                  class="stroke-coral group-data-on:animate-draw"
+                  d={line(c.peak, c.scale, i)}
+                  pathLength="1"
+                  stroke-dasharray="1"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <p class="mt-2 text-sm text-app-muted">
+                The dashed line is Rofiant's limit, {c.limit}
+                {unit}.
+              </p>
+              <p class="mt-4 border-t border-app-line pt-4 text-xl leading-tight font-semibold">{c.answer}</p>
+              <p class="mt-1.5 text-sm text-[#c8c8c8]">{c.advice}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <ol class="flex flex-col gap-1">
+    {
+      causes.map(({ Icon, name, detail }, i) => (
+        <li>
+          <button
+            class="group flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left transition duration-200 hover:bg-neutral-200 active:scale-[0.99] aria-pressed:bg-coral"
+            aria-pressed={i === 0 ? "true" : "false"}
+            data-cause={i}
+          >
+            <span class="w-5 flex-none self-start font-semibold text-[#b93426] group-aria-pressed:text-ink" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>
+              <b class="block font-semibold">{name}</b>
+              <span class="text-soft group-aria-pressed:text-ink">{detail}</span>
+            </span>
+            <Icon
+              class="ml-auto size-7 flex-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6 group-aria-pressed:scale-125"
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLElement>("[data-cause]");
+  const answers = document.querySelectorAll<HTMLElement>("[data-answer]");
+  for (const button of buttons) {
+    const show = () => {
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+      for (const a of answers) a.toggleAttribute("data-on", a.dataset.answer === button.dataset.cause);
+    };
+    button.onclick = () => {
+      show();
+      // On a phone, the answer can be off the top of the screen.
+      answers[0].parentElement!.scrollIntoView({ block: "nearest" });
+    };
+    button.onpointerenter = (e) => {
+      if (e.pointerType === "mouse") show();
+    };
+  }
+</script>

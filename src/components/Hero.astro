@@ -1,0 +1,47 @@
+---
+import Download from "@lucide/astro/icons/download";
+import { siGithub } from "simple-icons";
+import { DOWNLOAD, GITHUB } from "../links";
+import AppPreview from "./AppPreview.astro";
+import Snail from "./Snail.astro";
+---
+
+<div class="bg-[linear-gradient(var(--color-coral)_calc(100%-260px),var(--color-paper)_0)]">
+  <div class="wrap">
+    <header class="flex items-center gap-5 py-5 sm:gap-7">
+      <a class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold" href="/"><Snail class="w-8" />Rofiant</a>
+      <a class="flex min-h-11 items-center gap-2 underline-offset-4 hover:underline" href={GITHUB}>
+        <svg class="hidden size-5 sm:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siGithub.path}></path></svg>
+        GitHub
+      </a>
+      <a class="flex min-h-11 items-center underline-offset-4 hover:underline" href="#install">Install</a>
+    </header>
+
+    <main id="main">
+      <h1 class="mt-[clamp(2rem,6vw,4.5rem)] max-w-[10.5em] text-[clamp(2.75rem,7.4vw,5.75rem)] leading-none">
+        Find out why your PC just lagged.
+      </h1>
+      <p class="mt-6 max-w-[33em] text-[1.1875rem] leading-normal">
+        Rofiant is a free task manager for Linux. It remembers the last minute, so when something stutters,
+        you can ask it what happened.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-ink px-6 font-semibold text-paper transition-colors hover:bg-neutral-700 active:translate-y-px sm:w-auto"
+          href={DOWNLOAD}><Download class="size-5" aria-hidden="true" />Download for Linux</a
+        >
+        <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="#install">
+          How to install it
+        </a>
+      </div>
+
+      <div class="relative mt-[clamp(6rem,9vw,7.5rem)]">
+        <Snail
+          class="animate-crawl motion-reduce:animate-none absolute right-9 bottom-[calc(100%-1px)] w-[clamp(110px,24vw,290px)]"
+        />
+        <AppPreview />
+      </div>
+      <p class="mt-5 text-soft">This preview works, so click around. The numbers are made up.</p>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+---
+import Footer from "../components/Footer.astro";
+import Snail from "../components/Snail.astro";
+import Layout from "../layouts/Layout.astro";
+
+const EMAIL = "stormz5m@proton.me";
+const link = "font-semibold underline underline-offset-4";
+---
+
+<Layout
+  title="Privacy policy: Rofiant"
+  description="Rofiant keeps your activity on your PC. Here's what it saves, when it goes online, and what this website collects."
+>
+  <div class="bg-coral">
+    <div class="wrap">
+      <header class="py-5">
+        <a class="inline-flex min-h-11 items-center gap-2.5 font-semibold" href="/"><Snail class="w-8" />Rofiant</a>
+      </header>
+      <div class="pt-10 pb-16 sm:pb-20">
+        <h1 class="text-[clamp(2.75rem,7.4vw,5.75rem)] leading-none">Your PC's business stays on your PC.</h1>
+        <p class="mt-6 text-[1.1875rem]">Privacy policy, last updated December 6, 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap py-16 sm:py-20" id="main">
+    <div class="flex max-w-[42em] flex-col gap-12 [&_h2]:text-2xl [&_h2]:tracking-tight [&_p]:mt-3">
+      <section>
+        <h2>The app</h2>
+        <p>
+          Rofiant looks at what's running on your PC to work out why it lagged. It doesn't send any of that to us
+          or anyone else. It has no accounts, ads or tracking.
+        </p>
+        <p>
+          It saves your settings and the last 200 slowdowns on your PC. For each slowdown, that's the time, the cause and
+          the app using the most. You can clear the list on the History page.
+        </p>
+      </section>
+      <section>
+        <h2>When the app goes online</h2>
+        <p>
+          It asks GitHub if there's a newer version when it opens, or when you check yourself. If you choose to update, it
+          downloads the new version. You can turn off automatic checks in Settings.
+        </p>
+        <p>
+          As with any site, GitHub can see your IP address when this happens. The same goes for links you open from the
+          app. See <a class={link} href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
+        </p>
+      </section>
+      <section>
+        <h2>This website</h2>
+        <p>
+          We don't use cookies or analytics here. Our host, Vercel, can see basic details about each visit, such as your IP
+          address and browser, to run the site and keep it secure. See <a class={link} href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.
+        </p>
+      </section>
+      <section>
+        <h2>If you contact us</h2>
+        <p>
+          If you email us, we get your address and your message, and use them to reply. Problem reports on GitHub are
+          public, so check them for anything private before you post.
+        </p>
+      </section>
+      <section>
+        <h2>If you had a Rofiant account</h2>
+        <p>
+          Rofiant used to be an AI app with accounts, and we may still have yours. Email us to ask what we have or to have
+          it deleted.
+        </p>
+      </section>
+      <section>
+        <h2>Questions and changes</h2>
+        <p>
+          Email <a class={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>. If this policy changes, we'll update this page and the
+          date at the top.
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer snail={false} />
+</Layout>

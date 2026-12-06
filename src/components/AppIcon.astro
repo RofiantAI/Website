@@ -1,0 +1,27 @@
+---
+// The preview's app logos, like the icons the real app shows.
+import Folder from "@lucide/astro/icons/folder";
+import { siAlacritty, siDiscord, siFirefox, siSteam, siVlcmediaplayer } from "simple-icons";
+
+const logos = new Map([
+  ["Firefox", siFirefox],
+  ["Steam", siSteam],
+  ["Discord", siDiscord],
+  ["VLC", siVlcmediaplayer],
+  ["Alacritty", siAlacritty],
+]);
+const { name } = Astro.props;
+const logo = logos.get(name);
+// Steam's logo is black, which wouldn't show up.
+const color = logo && logo.hex !== "000000" ? `#${logo.hex}` : "#f7f7f7";
+---
+
+{
+  logo ? (
+    <svg class="size-6 flex-none" viewBox="0 0 24 24" fill={color} aria-hidden="true">
+      <path d={logo.path} />
+    </svg>
+  ) : (
+    <Folder class="size-6 flex-none" color="#7fb4f0" aria-hidden="true" />
+  )
+}

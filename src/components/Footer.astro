@@ -1,0 +1,82 @@
+---
+import Download from "@lucide/astro/icons/download";
+import { DOWNLOAD, GITHUB } from "../links";
+import Snail from "./Snail.astro";
+
+const { snail = true } = Astro.props;
+const groups = [
+  {
+    name: "Get it",
+    links: [
+      ["Download", DOWNLOAD],
+      ["How to install", "/#install"],
+      ["All versions", `${GITHUB}/releases`],
+    ],
+  },
+  {
+    name: "Get help",
+    links: [
+      ["Questions", "/#questions"],
+      ["Report a problem", `${GITHUB}/issues/new`],
+    ],
+  },
+  {
+    name: "Look inside",
+    links: [
+      ["Code on GitHub", GITHUB],
+      ["GPL-3.0 license", `${GITHUB}/blob/main/LICENSE`],
+    ],
+  },
+];
+---
+
+<footer class="relative bg-ink text-paper">
+  {
+    snail && (
+      <div class="wrap pointer-events-none absolute inset-x-0 bottom-full">
+        <div class="snail-walk" style="animation-timeline:scroll();animation-range:calc(100% - 100vh) 100%">
+          <Snail class="-mb-px w-24 sm:w-32 [&_g]:stroke-coral" />
+        </div>
+      </div>
+    )
+  }
+  <div class="wrap pt-16 pb-8 sm:pt-20">
+    <div class="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div>
+        <h2 class="heading">Next time it lags, ask why.</h2>
+        <a
+          class="mt-7 inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-coral px-6 font-semibold text-ink transition-colors hover:bg-[#ff8a7e] active:translate-y-px sm:w-auto"
+          href={DOWNLOAD}><Download class="size-5" aria-hidden="true" />Download for Linux</a
+        >
+      </div>
+      <nav class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3" aria-label="Footer">
+        {
+          groups.map(({ name, links }) => (
+            <div>
+              <h3>{name}</h3>
+              <ul class="mt-2">
+                {links.map(([label, href]) => (
+                  <li>
+                    <a
+                      class="inline-flex min-h-11 items-center text-neutral-400 transition-colors hover:text-coral"
+                      href={href}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-7 text-[0.9375rem] text-neutral-400">
+      <a class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold text-paper" href="/">
+        <img src="/logo.svg" alt="" width="28" height="28" />Rofiant
+      </a>
+      <p>Free and open source.</p>
+      <a class="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-coral" href="/privacy/">Privacy policy</a>
+    </div>
+  </div>
+</footer>

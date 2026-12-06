@@ -1,0 +1,39 @@
+---
+import Causes from "../components/Causes.astro";
+import Features from "../components/Features.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import Install from "../components/Install.astro";
+import Questions from "../components/Questions.astro";
+import Layout from "../layouts/Layout.astro";
+import { DOWNLOAD, GITHUB } from "../links";
+
+const description =
+  "Linux PC lagging? Rofiant is a free, open-source task manager that remembers the last minute and tells you what slowed it down.";
+
+// Tells search engines that this is a free app.
+const app = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Rofiant",
+  description,
+  url: Astro.site,
+  image: new URL("/icon.png", Astro.site),
+  operatingSystem: "Linux",
+  applicationCategory: "UtilitiesApplication",
+  downloadUrl: DOWNLOAD,
+  license: "https://www.gnu.org/licenses/gpl-3.0.html",
+  sameAs: GITHUB,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+
+<Layout title="Rofiant: find out why your Linux PC lags" description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <Hero />
+  <Causes />
+  <Features />
+  <Install />
+  <Questions />
+  <Footer />
+</Layout>

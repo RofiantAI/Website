@@ -1,0 +1,8 @@
+{
+  "framework": "astro",
+  "redirects": [
+    { "source": "/:locale(en|es|fr|de)", "destination": "/", "permanent": true },
+    { "source": "/:locale(en|es|fr|de)/download", "destination": "/#install", "permanent": true },
+    { "source": "/:locale(en|es|fr|de)/legal/privacy-policy", "destination": "/privacy/", "permanent": true }
+  ]
+}
