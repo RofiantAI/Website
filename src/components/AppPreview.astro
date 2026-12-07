@@ -1,15 +1,18 @@
 ---
 import Activity from "@lucide/astro/icons/activity";
+import HardDrive from "@lucide/astro/icons/hard-drive";
 import List from "@lucide/astro/icons/list";
 import { History } from "@lucide/astro";
 import Zap from "@lucide/astro/icons/zap";
 import AppIcon from "./AppIcon.astro";
+import Score from "./Score.astro";
 
 const tabs = [
   { name: "Overview", Icon: Activity },
   { name: "Processes", Icon: List },
   { name: "History", Icon: History },
   { name: "Optimize", Icon: Zap },
+  { name: "Storage", Icon: HardDrive },
 ];
 const top = [
   { name: "Firefox", memory: "9.1 GB", cpu: "6%" },
@@ -39,14 +42,23 @@ const checks = [
   {
     name: "Resizable BAR",
     detail: "Off. If your PC supports it, turning it on in the BIOS can make some games faster.",
-    value: "Needs a look",
+    value: "-5 points",
   },
   { name: "Disk space", detail: "61% full. Plenty of room.", value: "Good" },
 ];
 const tools = [
   { name: "Power mode", detail: "Fastest uses more power and makes more heat.", value: "Balanced" },
+  { name: "Game mode", detail: "Switches to Fastest while a game is open", value: "On" },
   { name: "Opens when you log in", detail: "Steam, Discord", value: "2 apps" },
-  { name: "Trash", detail: "Emptying it can't be undone", value: "3.4 GB" },
+];
+const cleanup = [
+  { name: "4.1 GB to clean up", detail: "Switch off anything you want to keep" },
+  { name: "Old updates", detail: "Copies of older versions, only used for undoing an update", value: "3.2 GB" },
+  { name: "Picture previews", detail: "Your pictures stay, and these are made again when needed", value: "900 MB" },
+];
+const duplicates = [
+  { name: "2.6 GB taken up by duplicates", detail: "Some may be there on purpose, so check before removing one." },
+  { name: "holiday.mp4", detail: "Videos, Downloads", value: "2 copies, 2.6 GB each" },
 ];
 const panel = "rounded-xl bg-app-panel";
 const page = "flex min-w-0 flex-col gap-3.5";
@@ -78,19 +90,22 @@ const page = "flex min-w-0 flex-col gap-3.5";
 
   <div class="mx-2 mb-2 flex min-w-0 flex-col rounded-xl bg-app-page p-4 lg:mt-3 lg:mr-3 lg:mb-3 lg:ml-0 lg:p-6">
     <div class:list={[page, "flex-1"]} data-page="Overview">
-      <div class:list={[panel, "flex min-h-56 flex-col justify-between gap-6 p-[18px] sm:min-h-32 sm:flex-row sm:items-center"]}>
-        <div aria-live="polite">
-          <strong class="block text-[1.625rem] leading-tight font-semibold tracking-tight" id="answer">
-            No overload detected
-          </strong>
-          <span class="mt-1.5 block text-[#c8c8c8]" id="detail">
-            Felt it lag? Rofiant remembers the last minute and can look back.
-          </span>
+      <div class="grid gap-3.5 sm:grid-cols-[1.3fr_1fr]">
+        <div class:list={[panel, "flex min-h-56 flex-col items-stretch sm:min-h-[196px] justify-between gap-4 p-[18px] sm:items-start"]}>
+          <div aria-live="polite">
+            <strong class="block text-[1.625rem] leading-tight font-semibold tracking-tight" id="answer">
+              No overload detected
+            </strong>
+            <span class="mt-1.5 block text-[#c8c8c8]" id="detail">
+              Felt it lag? Rofiant remembers the last minute and can look back.
+            </span>
+          </div>
+          <button
+            class="min-h-11 flex-none rounded-lg bg-coral px-4 font-semibold text-ink transition-colors hover:bg-[#ff8a7e]"
+            id="ask">Find out why it lagged</button
+          >
         </div>
-        <button
-          class="min-h-11 flex-none rounded-lg bg-coral px-4 font-semibold text-ink transition-colors hover:bg-[#ff8a7e]"
-          id="ask">Find out why it lagged</button
-        >
+        <Score />
       </div>
       <div class="grid gap-3.5 sm:grid-cols-[1.3fr_1fr]">
         <div class:list={[panel, "p-[18px]"]}>
@@ -186,9 +201,22 @@ const page = "flex min-w-0 flex-col gap-3.5";
       [
         { name: "History", intro: "Firefox was using the most in 3 of them.", groups: [slowdowns] },
         { name: "Optimize", groups: [checks, tools] },
+        { name: "Storage", groups: [cleanup, duplicates] },
       ].map(({ name, intro, groups }) => (
         <div class={page} data-page={name} hidden>
           {intro && <p>{intro}</p>}
+          {name === "Optimize" && <Score />}
+          {name === "Storage" && (
+            <div class:list={[panel, "p-[18px]"]}>
+              <div class="mb-1.5 flex justify-between">
+                <b class="font-semibold">Space used</b>
+                <span class="text-app-muted">305 GB of 500 GB</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-[#424242]">
+                <div class="h-full w-[61%] rounded-full bg-paper" />
+              </div>
+            </div>
+          )}
           {groups.map((rows) => (
             <div class:list={[panel, "divide-y divide-app-line"]}>
               {rows.map((r) => (
@@ -200,7 +228,7 @@ const page = "flex min-w-0 flex-col gap-3.5";
                   <span
                     class:list={[
                       "flex-none text-[0.8125rem]",
-                      r.value === "Needs a look" ? "text-app-amber" : "text-app-muted",
+                      r.value === "-5 points" ? "text-app-amber" : "text-app-muted",
                     ]}
                   >
                     {r.value}
